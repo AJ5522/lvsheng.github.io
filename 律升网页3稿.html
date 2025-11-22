@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>律升法律咨询有限公司 - 专业银行卡解冻解决方案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">   
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+        }
+        .card {
+            background-color: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+            position: relative;
+        }
+        .highlight-gradient-blue {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0), rgba(59, 130, 246, 0.05));
+        }
+        .highlight-gradient-green {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0), rgba(34, 197, 94, 0.05));
+        }
+        .highlight-gradient-orange {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0), rgba(249, 115, 22, 0.05));
+        }
+        .highlight-gradient-purple {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0), rgba(168, 85, 247, 0.05));
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #3B82F6;
+            border: 4px solid white;
+            box-shadow: 0 0 0 2px #3B82F6;
+        }
+        .timeline-line {
+            position: absolute;
+            left: -4px;
+            top: 30px;
+            bottom: -20px;
+            width: 2px;
+            background-color: #E5E7EB;
+        }
+        .timeline-item:last-child .timeline-line {
+            display: none;
+        }
+        .progress-bar {
+            height: 4px;
+            background-color: #E5E7EB;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-value {
+            height: 100%;
+            background-color: #3B82F6;
+            border-radius: 2px;
+        }
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+        .floating-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        /* 新增字体层级样式 */
+        .text-heading-1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem); /* 响应式字号 */
+            font-weight: 700;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        .text-heading-2 {
+            font-size: clamp(1.8rem, 3vw, 2.2rem);
+            font-weight: 600;
+            color: #1f2937;
+            position: relative;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        /* 标题下方小横线装饰 */
+        .text-heading-2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: #3b82f6;
+            border-radius: 3px;
+        }
+        .text-body {
+            font-size: 1rem;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+        .text-caption {
+            font-size: 0.875rem;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+        /* 关键数据样式 */
+        .text-stat {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: #2563eb;
+            line-height: 1.1;
+        }
+
+        /* 调整全局间距规范 */
+        .section-gap {
+            margin-bottom: clamp(2rem, 5vw, 3.5rem);
+        }
+        .card-inner {
+            padding: clamp(1.5rem, 3vw, 2rem);
+        }
+        /* 按钮样式优化 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+            transform: translateY(-2px);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+        }
+        .btn-secondary {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            border: 1px solid #e5e7eb;
+        }
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+            transform: translateY(-2px);
+        }
+        .btn-secondary:active {
+            transform: translateY(0);
+        }
+
+        /* 卡片图标色彩呼应 */
+        .feature-card .icon-box {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #2563eb;
+        }
+        .feature-card:nth-child(2) .icon-box {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        .feature-card:nth-child(3) .icon-box {
+            background-color: rgba(249, 115, 22, 0.1);
+            color: #f97316;
+        }
+        .feature-card:nth-child(4) .icon-box {
+            background-color: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+        }
+
+        /* 渐入动画基础样式 */
+        .animate-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .animate-fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 导航栏滚动效果 */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background-color: white;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            padding: 1rem 0;
+        }
+        .nav-container.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 0.75rem 0;
+        }
+
+        /* 图表容器动画 */
+        .chart-container {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            height: 64px;
+        }
+        .chart-container.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* 图表提示框样式（覆盖Chart.js默认样式） */
+        .chart-tooltip {
+            background-color: white !important;
+            border: 1px solid #e5e7eb !important;
+            border-radius: 0.5rem !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+            padding: 0.75rem !important;
+            font-size: 0.875rem !important;
+        }
+
+        /* 背景装饰元素 */
+        .overview-card::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            z-index: 0;
+        }
+        /* 客户评价引号装饰 */
+        .testimonial-card {
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(59, 130, 246, 0.1);
+            z-index: 0;
+        }
+        /* 底部渐变色条 */
+        .footer-gradient {
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #8b5cf6, #10b981);
+            width: 100%;
+            margin-bottom: 2rem;
+            border-radius: 2px;
+        }
+
+        /* 汉堡菜单样式 */
+        .hamburger-menu {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .hamburger-menu span {
+            width: 24px;
+            height: 2px;
+            background-color: #1f2937;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        /* 侧边导航 */
+        .side-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            width: 280px;
+            background-color: white;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            padding: 2rem 1.5rem;
+        }
+        .side-nav.active {
+            transform: translateX(0);
+        }
+        .side-nav a {
+            display: block;
+            padding: 0.75rem 0;
+            color: #4b5563;
+            font-weight: 500;
+            border-bottom: 1px solid #f3f4f6;
+            transition: color 0.3s ease;
+        }
+        .side-nav a:hover {
+            color: #2563eb;
+        }
+        .side-nav-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            color: #6b7280;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .side-nav-close:hover {
+            color: #1f2937;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            .hamburger-menu {
+                display: flex;
+            }
+            /* 卡片布局改为单列 */
+            .md\:grid-cols-3, .md\:grid-cols-4 {
+                grid-template-columns: 1fr !important;
+            }
+            .md\:col-span-2 {
+                grid-column: span 1 !important;
+            }
+            /* 平台概述图文顺序调换（移动端先图后文） */
+            .overview-content {
+                flex-direction: column-reverse !important;
+            }
+            .floating-button {
+                width: 70px;
+                height: 70px;
+                font-size: 28px;
+            }
+            .card {
+                margin-bottom: 1.5rem;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .md\:w-1\/2 {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+        <!-- 顶部导航栏 -->
+        <div class="nav-container">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-shield-halved text-2xl text-blue-600"></i>
+                    <span class="text-xl font-bold text-gray-800">律升法律咨询有限公司</span>
+                </div>
+                <!-- 桌面端导航 -->
+                <div class="desktop-nav flex space-x-6">
+                    <a href="#overview" class="text-gray-600 hover:text-blue-600 transition-colors">平台概述</a>
+                    <a href="#services" class="text-gray-600 hover:text-blue-600 transition-colors">核心服务</a>
+                    <a href="#process" class="text-gray-600 hover:text-blue-600 transition-colors">解冻流程</a>
+                    <a href="#cases" class="text-gray-600 hover:text-blue-600 transition-colors">成功案例</a>
+                    <a href="#contact" class="text-gray-600 hover:text-blue-600 transition-colors">联系我们</a>
+                </div>
+                <!-- 移动端汉堡菜单 -->
+                <div class="hamburger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <button class="btn btn-primary">
+                    <i class="fa-solid fa-headset mr-2"></i>在线咨询
+                </button>
+            </div>
+        </div>
+
+        <!-- 移动端侧边导航 -->
+        <div class="side-nav">
+            <i class="fa-solid fa-times side-nav-close"></i>
+            <a href="#overview">平台概述</a>
+            <a href="#services">核心服务</a>
+            <a href="#process">解冻流程</a>
+            <a href="#cases">成功案例</a>
+            <a href="#contact">联系我们</a>
+            <button class="btn btn-primary mt-4">
+                <i class="fa-solid fa-headset mr-2"></i>在线咨询
+            </button>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
+            <!-- 平台概述 -->
+            <div id="overview" class="card md:col-span-4 p-8 flex flex-col justify-center relative overview-card animate-fade-in section-gap">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-blue"></div>
+                <div class="relative">
+                    <div class="flex flex-col md:flex-row items-center justify-between overview-content">
+                        <div class="md:w-1/2 mb-8 md:mb-0">
+                            <h1 class="text-heading-1 mb-4">律升咨询 - 专业高效的银行卡解冻法律服务</h1>
+                            <p class="text-body mb-6">为各类型银行卡冻结者提供标准化解冻流程指导、专业法律咨询和高效沟通渠道，快速解决账户冻结问题</p>
+                            <div class="flex flex-wrap gap-4">
+                                <button class="btn btn-primary">
+                                    <i class="fa-solid fa-play-circle mr-2"></i>开始解冻
+                                </button>
+                                <button class="btn btn-secondary">
+                                    <i class="fa-solid fa-phone mr-2"></i>咨询热线: 15119325552
+                                </button>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                            <div class="bg-white rounded-lg p-6 shadow-md animate-fade-in" style="transition-delay: 0.1s">
+                                <div class="text-stat mb-2">500+</div>
+                                <div class="text-gray-600">成功解冻案例</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-6 shadow-md animate-fade-in" style="transition-delay: 0.2s">
+                                <div class="text-stat text-green-600 mb-2">24小时</div>
+                                <div class="text-gray-600">快速响应</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-6 shadow-md animate-fade-in" style="transition-delay: 0.3s">
+                                <div class="text-stat text-orange-600 mb-2">1万-1000万</div>
+                                <div class="text-gray-600">解冻金额范围</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-6 shadow-md animate-fade-in" style="transition-delay: 0.4s">
+                                <div class="text-stat text-purple-600 mb-2">98%</div>
+                                <div class="text-gray-600">客户满意度</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 目标用户群体 -->
+            <div class="card md:col-span-2 p-6 relative animate-fade-in section-gap">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-green"></div>
+                <div class="relative">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-users mr-2 text-green-600"></i>目标用户群体
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-green-600 mt-1 mr-3"></i>
+                            <span class="text-gray-700">各类企业经营者，涵盖不同规模经营主体</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-green-600 mt-1 mr-3"></i>
+                            <span class="text-gray-700">个体工商户、跨境电商从业者及各类账户冻结用户</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-green-600 mt-1 mr-3"></i>
+                            <span class="text-gray-700">遭遇因涉诈、网赌、虚拟币交易、商业往来等原因导致的账户冻结</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-green-600 mt-1 mr-3"></i>
+                            <span class="text-gray-700">需要专业法律指导但预算有限的中小微企业主及个人</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 服务特色 -->
+            <div class="card md:col-span-2 p-6 relative animate-fade-in section-gap">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-orange"></div>
+                <div class="relative">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-star mr-2 text-orange-600"></i>服务特色
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <div class="text-lg font-semibold text-gray-800 mb-2">专业性强</div>
+                            <div class="text-gray-600 text-sm">团队具备丰富的账户解冻法律实务经验</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <div class="text-lg font-semibold text-gray-800 mb-2">流程标准化</div>
+                            <div class="text-gray-600 text-sm">将复杂的解冻流程简化为清晰的操作步骤</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <div class="text-lg font-semibold text-gray-800 mb-2">金额全覆盖</div>
+                            <div class="text-gray-600 text-sm">支持1万-1000万元全范围冻卡解冻服务</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 shadow-sm">
+                            <div class="text-lg font-semibold text-gray-800 mb-2">响应快速</div>
+                            <div class="text-gray-600 text-sm">提供24小时全天候在线服务支持</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 核心服务 -->
+            <div id="services" class="card md:col-span-4 p-8 relative animate-fade-in section-gap">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-purple"></div>
+                <div class="relative">
+                    <h2 class="text-heading-2 text-center">核心服务</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="feature-card bg-white rounded-xl p-6 shadow-md border border-gray-100 animate-fade-in" style="transition-delay: 0.1s">
+                            <div class="w-12 h-12 icon-box rounded-lg flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-route text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">标准化解冻流程指导</h3>
+                            <p class="text-gray-600 text-sm mb-4">涵盖从冻结原因分析到解冻成功的全流程，适配1万-1000万元各类金额场景</p>
+                            <button class="text-blue-600 hover:text-blue-700 font-medium text-sm">
+                                了解详情 <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                        <div class="feature-card bg-white rounded-xl p-6 shadow-md border border-gray-100 animate-fade-in" style="transition-delay: 0.2s">
+                            <div class="w-12 h-12 icon-box rounded-lg flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-file-alt text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">专业法律文书模板</h3>
+                            <p class="text-gray-600 text-sm mb-4">解冻申请书、情况说明、退赔协议等，适配不同冻结场景</p>
+                            <button class="text-green-600 hover:text-green-700 font-medium text-sm">
+                                了解详情 <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                        <div class="feature-card bg-white rounded-xl p-6 shadow-md border border-gray-100 animate-fade-in" style="transition-delay: 0.3s">
+                            <div class="w-12 h-12 icon-box rounded-lg flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-comments text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">在线咨询服务</h3>
+                            <p class="text-gray-600 text-sm mb-4">24小时响应，支持文字、语音、视频多种沟通方式</p>
+                            <button class="text-orange-600 hover:text-orange-700 font-medium text-sm">
+                                了解详情 <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                        <div class="feature-card bg-white rounded-xl p-6 shadow-md border border-gray-100 animate-fade-in" style="transition-delay: 0.4s">
+                            <div class="w-12 h-12 icon-box rounded-lg flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-chart-pie text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">风险评估工具</h3>
+                            <p class="text-gray-600 text-sm mb-4">帮助用户快速判断冻结类型和处理难度，精准制定方案</p>
+                            <button class="text-purple-600 hover:text-purple-700 font-medium text-sm">
+                                了解详情 <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 解冻流程 -->
+            <div id="process" class="card md:col-span-4 p-8 relative animate-fade-in section-gap">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-blue"></div>
+                <div class="relative">
+                    <h2 class="text-heading-2 text-center">解冻流程</h2>
+                    <div class="relative pl-8">
+                        <div class="timeline-item relative mb-8 animate-fade-in" style="transition-delay: 0.1s">
+                            <div class="timeline-line"></div>
+                            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-3">1</div>
+                                    <h3 class="text-lg font-semibold text-gray-800">冻结信息查询</h3>
+                                </div>
+                                <p class="text-gray-600 mb-4">前往银行网点查询冻结机关名称、承办警官联系方式、冻结期限等信息，获取《协助冻结存款通知书》复印件</p>
+                                <div class="flex items-center text-blue-600">
+                                    <i class="fa-solid fa-clock mr-2"></i>
+                                    <span class="text-sm">预计用时：1-2天</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item relative mb-8 animate-fade-in" style="transition-delay: 0.2s">
+                            <div class="timeline-line"></div>
+                            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-3">2</div>
+                                    <h3 class="text-lg font-semibold text-gray-800">材料准备</h3>
+                                </div>
+                                <p class="text-gray-600 mb-4">准备基础材料、业务凭证、身份佐证等，包括身份证、银行卡、合同、交易凭证等，适配1万-1000万元不同金额场景</p>
+                                <div class="flex items-center text-green-600">
+                                    <i class="fa-solid fa-clock mr-2"></i>
+                                    <span class="text-sm">预计用时：3-5天</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item relative mb-8 animate-fade-in" style="transition-delay: 0.3s">
+                            <div class="timeline-line"></div>
+                            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-8 h-8 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold mr-3">3</div>
+                                    <h3 class="text-lg font-semibold text-gray-800">证据整理</h3>
+                                </div>
+                                <p class="text-gray-600 mb-4">按照时间顺序整理交易凭证，制作证据清单，将所有材料扫描或拍照，保存为PDF格式</p>
+                                <div class="flex items-center text-orange-600">
+                                    <i class="fa-solid fa-clock mr-2"></i>
+                                    <span class="text-sm">预计用时：2-3天</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item relative mb-8 animate-fade-in" style="transition-delay: 0.4s">
+                            <div class="timeline-line"></div>
+                            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold mr-3">4</div>
+                                    <h3 class="text-lg font-semibold text-gray-800">沟通协商</h3>
+                                </div>
+                                <p class="text-gray-600 mb-4">24小时内响应对接，主动联系承办警官，提交《解冻申请书》和相关证据材料，参加询问笔录，协商退赔方案</p>
+                                <div class="flex items-center text-purple-600">
+                                    <i class="fa-solid fa-clock mr-2"></i>
+                                    <span class="text-sm">预计用时：7-15天</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item relative animate-fade-in" style="transition-delay: 0.5s">
+                            <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-8 h-8 bg-red-600 text-white rounded-full flex items-center justify-center font-bold mr-3">5</div>
+                                    <h3 class="text-lg font-semibold text-gray-800">解冻成功</h3>
+                                </div>
+                                <p class="text-gray-600 mb-4">确认账户状态完全恢复正常，向冻结机关索要《不涉案证明》，更新银行账户信息</p>
+                                <div class="flex items-center text-red-600">
+                                    <i class="fa-solid fa-clock mr-2"></i>
+                                    <span class="text-sm">预计用时：1-2天</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 成功案例 -->
+            <div id="cases" class="card md:col-span-4 p-8 relative animate-fade-in section-gap">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-green"></div>
+                <div class="relative">
+                    <h2 class="text-heading-2 text-center">成功案例</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100 animate-fade-in" style="transition-delay: 0.1s">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-medium">商业往来资金冻结</div>
+                                <div class="text-green-600 font-semibold">成功解冻</div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">某贸易公司账户冻结案例</h3>
+                            <p class="text-gray-600 text-sm mb-4">因合作方资金来源涉诈导致账户冻结，通过提供完整交易单据和沟通协商，15天成功解冻</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500 text-sm">冻结金额</span>
+                                    <span class="text-gray-800 font-medium">860万元</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500 text-sm">解冻时间</span>
+                                    <span class="text-gray-800 font-medium">15天</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500 text-sm">冻结原因</span>
+                                    <span class="text-gray-800 font-medium">涉诈资金</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gray-50 hover:bg-gray-100 text-gray-700 py-2 rounded-lg transition-colors text-sm btn-secondary">
+                                查看详情
+                            </button>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100 animate-fade-in" style="transition-delay: 0.2s">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium">虚拟币交易冻结</div>
+                                <div class="text-green-600 font-semibold">成功解冻</div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">个体经营者账户冻结案例</h3>
+                            <p class="text-gray-600 text-sm mb-4">因虚拟币交易导致账户冻结，通过提供交易记录和沟通协商，25天成功解冻</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500 text-sm">冻结金额</span>
+                                    <span class="text-gray-800 font-medium">56万元</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500 text-sm">解冻时间</span>
+                                    <span class="text-gray-800 font-medium">25天</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500 text-sm">冻结原因</span>
+                                    <span class="text-gray-800 font-medium">虚拟币交易</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gray-50 hover:bg-gray-100 text-gray-700 py-2 rounded-lg transition-colors text-sm btn-secondary">
+                                查看详情
+                            </button>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100 animate-fade-in" style="transition-delay: 0.3s">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-medium">网赌资金冻结</div>
+                                <div class="text-green-600 font-semibold">成功解冻</div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">电商从业者账户冻结案例</h3>
+                            <p class="text-gray-600 text-sm mb-4">因误收网赌资金导致账户冻结，通过证明交易真实性和沟通协商，12天成功解冻</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500 text-sm">冻结金额</span>
+                                    <span class="text-gray-800 font-medium">120万元</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500 text-sm">解冻时间</span>
+                                    <span class="text-gray-800 font-medium">12天</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500 text-sm">冻结原因</span>
+                                    <span class="text-gray-800 font-medium">网赌资金</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gray-50 hover:bg-gray-100 text-gray-700 py-2 rounded-lg transition-colors text-sm btn-secondary">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据统计 -->
+            <div class="card md:col-span-2 p-6 relative animate-fade-in section-gap">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-orange"></div>
+                <div class="relative">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-chart-bar mr-2 text-orange-600"></i>解冻时间统计
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="timeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card md:col-span-2 p-6 relative animate-fade-in section-gap">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-purple"></div>
+                <div class="relative">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-chart-pie mr-2 text-purple-600"></i>冻结类型分布
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 客户评价 -->
+            <div class="card md:col-span-4 p-8 relative animate-fade-in section-gap">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-blue"></div>
+                <div class="relative">
+                    <h2 class="text-heading-2 text-center">客户评价</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="testimonial-card bg-white rounded-xl p-6 shadow-md border border-gray-100 animate-fade-in" style="transition-delay: 0.1s">
+                            <div class="flex items-center mb-4 relative z-10">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fa-solid fa-user text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-800">张总</div>
+                                    <div class="text-gray-500 text-sm">某贸易公司</div>
+                                </div>
+                            </div>
+                            <div class="flex text-yellow-400 mb-3 relative z-10">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-gray-600 text-sm relative z-10">律升咨询提供的解冻流程非常详细，24小时客服响应很及时，帮助我们在15天内成功解冻了860万的账户资金，非常感谢！</p>
+                        </div>
+                        <div class="testimonial-card bg-white rounded-xl p-6 shadow-md border border-gray-100 animate-fade-in" style="transition-delay: 0.2s">
+                            <div class="flex items-center mb-4 relative z-10">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fa-solid fa-user text-green-600"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-800">李女士</div>
+                                    <div class="text-gray-500 text-sm">电商从业者</div>
+                                </div>
+                            </div>
+                            <div class="flex text-yellow-400 mb-3 relative z-10">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-gray-600 text-sm relative z-10">因为虚拟币交易账户被冻结，尝试了很多方法都没解决，最后通过律升咨询的帮助，25天就解冻了，咨询电话15119325552随时能打通，服务很专业！</p>
+                        </div>
+                        <div class="testimonial-card bg-white rounded-xl p-6 shadow-md border border-gray-100 animate-fade-in" style="transition-delay: 0.3s">
+                            <div class="flex items-center mb-4 relative z-10">
+                                <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fa-solid fa-user text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-800">王先生</div>
+                                    <div class="text-gray-500 text-sm">个体经营者</div>
+                                </div>
+                            </div>
+                            <div class="flex text-yellow-400 mb-3 relative z-10">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-gray-600 text-sm relative z-10">律升咨询的法律文书模板很实用，1万-1000万元的解冻范围覆盖很全，客服响应也很快，帮我解决了账户冻结的问题，节省了很多时间和精力！</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 联系我们 -->
+            <div id="contact" class="card md:col-span-4 p-8 relative animate-fade-in section-gap">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-green"></div>
+                <div class="relative">
+                    <h2 class="text-heading-2 text-center">联系我们</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100 text-center animate-fade-in" style="transition-delay: 0.1s">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-phone text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">咨询热线</h3>
+                            <p class="text-gray-600 mb-2 text-xl font-medium">15119325552</p>
+                            <p class="text-gray-500 text-sm">24小时全天候服务</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100 text-center animate-fade-in" style="transition-delay: 0.2s">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-envelope text-green-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">邮箱地址</h3>
+                            <p class="text-gray-600 mb-2 font-medium">lvshenglaw@163.com</p>
+                            <p class="text-gray-500 text-sm">我们会在24小时内回复</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100 text-center animate-fade-in" style="transition-delay: 0.3s">
+                            <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-brands fa-weixin text-orange-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">微信客服</h3>
+                            <p class="text-gray-600 mb-2 font-medium">lvshenglaw2024</p>
+                            <p class="text-gray-500 text-sm">扫码添加微信，获取更多帮助</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部信息 -->
+        <div class="footer-gradient"></div>
+        <div class="mt-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2024 律升法律咨询有限公司. 保留所有权利.</p>
+        </div>
+    </div>
+
+    <!-- 浮动咨询按钮 -->
+    <div class="floating-button">
+        <i class="fa-solid fa-comments"></i>
+    </div>
+
+    <script>
+        // 滚动动画实现
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.animate-fade-in');
+            const chartContainers = document.querySelectorAll('.chart-container');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // 只触发一次
+                        
+                        // 图表容器激活后初始化图表
+                        if (entry.target.classList.contains('chart-container')) {
+                            setTimeout(() => {
+                                initCharts();
+                            }, 300);
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // 监听所有需要渐入的元素
+            fadeElements.forEach(el => observer.observe(el));
+            chartContainers.forEach(el => observer.observe(el));
+
+            // 导航栏滚动监听
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('.nav-container');
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+
+            // 汉堡菜单交互
+            document.querySelector('.hamburger-menu').addEventListener('click', function() {
+                document.querySelector('.side-nav').classList.toggle('active');
+                // 汉堡菜单动画（变为X）
+                const spans = this.querySelectorAll('span');
+                spans[0].style.transform = spans[0].style.transform ? '' : 'rotate(45deg) translate(4px, 4px)';
+                spans[1].style.opacity = spans[1].style.opacity ? '' : '0';
+                spans[2].style.transform = spans[2].style.transform ? '' : 'rotate(-45deg) translate(4px, -4px)';
+            });
+
+            // 侧边栏关闭按钮
+            document.querySelector('.side-nav-close').addEventListener('click', function() {
+                document.querySelector('.side-nav').classList.remove('active');
+                // 重置汉堡菜单
+                const spans = document.querySelectorAll('.hamburger-menu span');
+                spans[0].style.transform = '';
+                spans[1].style.opacity = '';
+                spans[2].style.transform = '';
+            });
+
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        // 移动端点击导航后关闭侧边栏
+                        document.querySelector('.side-nav').classList.remove('active');
+                        const spans = document.querySelectorAll('.hamburger-menu span');
+                        spans[0].style.transform = '';
+                        spans[1].style.opacity = '';
+                        spans[2].style.transform = '';
+                    }
+                });
+            });
+
+            // 浮动按钮点击事件
+            document.querySelector('.floating-button').addEventListener('click', function() {
+                alert('在线咨询功能已开通，可拨打咨询热线15119325552获取一对一服务！');
+            });
+        });
+
+        // 图表初始化函数
+        function initCharts() {
+            // 解冻时间统计图表
+            const timeCtx = document.getElementById('timeChart').getContext('2d');
+            new Chart(timeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['1-7天', '8-15天', '16-30天', '31-60天', '60天以上'],
+                    datasets: [{
+                        label: '解冻案例数量',
+                        data: [25, 180, 220, 60, 15],
+                        backgroundColor: [
+                            'rgba(16, 185, 129, 0.6)',
+                            'rgba(37, 99, 235, 0.6)',
+                            'rgba(249, 115, 22, 0.6)',
+                            'rgba(139, 92, 246, 0.6)',
+                            'rgba(239, 68, 68, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(37, 99, 235, 1)',
+                            'rgba(249, 115, 22, 1)',
+                            'rgba(139, 92, 246, 1)',
+                            'rgba(239, 68, 68, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            className: 'chart-tooltip'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 冻结类型分布图表
+            const typeCtx = document.getElementById('typeChart').getContext('2d');
+            new Chart(typeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['商业往来冻结', '虚拟币交易冻结', '网赌资金冻结', '涉诈资金冻结', '其他类型冻结'],
+                    datasets: [{
+                        data: [35, 25, 20, 15, 5],
+                        backgroundColor: [
+                            'rgba(37, 99, 235, 0.6)',
+                            'rgba(139, 92, 246, 0.6)',
+                            'rgba(249, 115, 22, 0.6)',
+                            'rgba(239, 68, 68, 0.6)',
+                            'rgba(107, 114, 128, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(37, 99, 235, 1)',
+                            'rgba(139, 92, 246, 1)',
+                            'rgba(249, 115, 22, 1)',
+                            'rgba(239, 68, 68, 1)',
+                            'rgba(107, 114, 128, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            className: 'chart-tooltip'
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
